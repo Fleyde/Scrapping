@@ -49,8 +49,13 @@ class App(QMainWindow):
         self.log("[INFO] Welcome to EasySrape, a scraping application designed for shopping websites.")
         self.log("[INFO] You can find the source code at the following URL : https://api.github.com/repos/Fleyde/Scrapping/")
 
+        self.p = sync_playwright().start()
+        self.browser = self.p.chromium.launch(headless=True)
+        self.context = self.browser.new_context()
+
         self.check_latest_version()
 
+        self.log("")
 
 
     def _configure_fields(self):
@@ -132,6 +137,9 @@ class App(QMainWindow):
     def log(self, message):
             self.logTextEdit.appendPlainText(str(message))
 
+            scrollbar = self.logTextEdit.verticalScrollBar()
+            scrollbar.setValue(scrollbar.maximum())
+
     def check_latest_version(self):
             self.log("[INFO] Checking for updates ...")
             try:
@@ -189,7 +197,22 @@ class App(QMainWindow):
                 self.stopButton.setProperty("enabled", "false")
                 self.pauseButton.setProperty("enabled", "false")
                 return
-    
+
+        self.scraper = Scraper(data=data, context=self.context, log=self.log)
+
+        hrefs = self.scraper.get_all_product_links()
+
+        if hrefs == []:
+            self.log("[ERROR] Unable to find product URLs on this site. If this error persists, the website may not be compatible with this script.")
+            self.startButton.setProperty("enabled", "true")
+            self.stopButton.setProperty("enabled", "false")
+            self.pauseButton.setProperty("enabled", "false")
+            return
+
+        # Handle Progress Bar
+
+        self.log("[INFO] Starting scraping ...")
+        self.scraper.start_scraping_thread(hrefs)
 
 
     def browse_db(self):
@@ -249,11 +272,11 @@ class App(QMainWindow):
     def pause_scraping(self):
         if (self.isPaused):
             self.pauseButton.setText("⏸️ Pause Scraping")
-            # self.scraper.resume_scraping_thread()
+            self.scraper.resume_scraping_thread()
             self.log("[INFO] Scraping was resumed by the user.")
         else:
             self.pauseButton.setText("⏸️ Resume Scraping")
-            # self.scraper.resume_scraping_thread()
+            self.scraper.resume_scraping_thread()
             self.log("[INFO] Scraping was paused by the user.")
         self.isPaused = not self.isPaused
 
@@ -263,6 +286,7 @@ class App(QMainWindow):
         self.pauseButton.setProperty("enabled", "false")
         self.pauseButton.setText("⏸️ Pause Scraping")
         self.log("[INFO] Scrapping has been stopped by the user.")
+        self.scraper.stop_scraping_thread()
 
     def update_force_warning(self, checked):
         self.scrap_warning_message.setProperty("visible", checked)

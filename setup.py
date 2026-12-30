@@ -10,6 +10,7 @@ build_exe_options = {
     "packages": ["playwright", "asyncio", "tkinter", "playwright._impl"], 
     "include_files": [
         ("assets", "assets"),
+        ("scraping_app.ui", "scraping_app.ui"),
         (playwright_browser_path, "ms-playwright")  
     ],
     "excludes": ["tkinter"] 
