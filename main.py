@@ -7,19 +7,28 @@
 #
 ############################################################################
 
-from window import App
+
 import os
 import sys
 
+from PySide6.QtWidgets import QApplication
+from window import App
+
+
 if getattr(sys, 'frozen', False):
     base_path = os.path.dirname(sys.executable)
-    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(base_path, "ms-playwright")
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(
+        base_path, "ms-playwright"
+    )
 else:
     base_path = os.path.dirname(os.path.abspath(__file__))
 
 
 if __name__ == "__main__":
-    window = App()
-    window.mainloop()
+    app = QApplication(sys.argv)
 
+    window = App()
+    window.show()
+
+    sys.exit(app.exec())
     
