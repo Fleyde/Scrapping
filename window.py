@@ -1,6 +1,17 @@
 import os
 
-from PySide6.QtWidgets import QMainWindow, QPlainTextEdit, QLabel, QPushButton, QLineEdit, QCheckBox, QProgressBar
+from PySide6.QtWidgets import (
+    QMainWindow,
+    QPlainTextEdit,
+    QLabel,
+    QPushButton,
+    QLineEdit,
+    QFileDialog,
+    QCheckBox,
+    QProgressBar,
+    QFileDialog
+    )
+
 from PySide6.QtCore import QFile, QIODevice
 from PySide6.QtUiTools import QUiLoader
 from scraper import Scraper
@@ -18,6 +29,9 @@ class App(QMainWindow):
             os.path.dirname(__file__),
             "scraping_app.ui"
         )
+
+        self.scrapper = None
+        self.isPaused = False
 
         loader = QUiLoader()
         ui_file = QFile(ui_path)
@@ -137,35 +151,121 @@ class App(QMainWindow):
 
 
     def on_submit(self):
-        self.log("Starting scraping...")
+        self.startButton.setProperty("enabled", "false")
+        self.stopButton.setProperty("enabled", "true")
+        self.pauseButton.setProperty("enabled", "true")
+
+        data = {
+            "mainAddress": self.mainAddressEdit.text(),
+            "productsKey": self.productsKeyEdit.text(),
+            "nameTag": self.nameTagEdit.text(),
+            "nameClass": self.nameClassEdit.text(),
+            "priceTag": self.priceTagEdit.text(),
+            "priceClass": self.priceClassEdit.text(),
+            "descriptionTag": self.descriptionTagEdit.text(),
+            "descriptionClass": self.descriptionClassEdit.text(),
+            "dbPath": self.dbPathEdit.text(),
+            "csvPath": self.csvPathEdit.text(),
+            "forceScraping": self.forceScrapingCheckBox.isChecked()
+        }
+
+        self.log("\n[INFO] Scraping will start with the following configuration :")
+        for key, value in data.items():
+            if key == "forceScraping":
+                if value:
+                    self.log(f"  → {key}: {value}")
+                    self.log("\n[WARNING] You are using the ForceScraping option. Make sure you know what you are doing.")
+                else:
+                    value = False
+                    self.log(f"  → {key}: {value}")
+            elif value:
+                self.log(f"  → {key}: {value}")
+            elif key == "dbPath" or key == "csvPath":
+                self.log(f"  → {key}: -- Not specified. The data will not be saved to this file. --")
+            else:
+                self.log(f"\n[ERROR] Missing field. You forgot to specify '{key}'. Please check the configuration.")
+                # messagebox.showwarning("Field required", "Please enter all required information before starting the program.")
+                self.startButton.setProperty("enabled", "true")
+                self.stopButton.setProperty("enabled", "false")
+                self.pauseButton.setProperty("enabled", "false")
+                return
+    
 
 
     def browse_db(self):
-        pass
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Select a database file",
+            "",
+            "Database files (*.db *.sqlite *.sqlite3);;All files (*)"
+        )
+
+        if file_path:
+            self.dbPathEdit.setText(file_path)
 
     def browse_csv(self):
-        pass
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Select a CSV file",
+            "",
+            "CSV files (*.csv);;All files (*)"
+        )
+        
+        if file_path:
+            self.csvPathEdit.setText(file_path)
+
+
+    def create_file(self, line_edit, file_type):
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Create file",
+            "",
+            file_type
+        )
+
+        if file_path:
+            with open(file_path, "w"):
+                pass
+            line_edit.setText(file_path)
 
     def create_db(self):
-        pass
+        self.create_file(
+            self.dbPathEdit,
+            "Database files (*.db)"
+        )
 
     def create_csv(self):
-        pass
+        self.create_file(
+            self.csvPathEdit,
+            "CSV files (*.csv)"
+        )
 
     def clear_db(self):
-        pass
+        self.dbPathEdit.clear()
 
     def clear_csv(self):
-        pass
+        self.csvPathEdit.clear()
 
     def pause_scraping(self):
-        pass
+        if (self.isPaused):
+            self.pauseButton.setText("⏸️ Pause Scraping")
+            # self.scraper.resume_scraping_thread()
+            self.log("[INFO] Scraping was resumed by the user.")
+        else:
+            self.pauseButton.setText("⏸️ Resume Scraping")
+            # self.scraper.resume_scraping_thread()
+            self.log("[INFO] Scraping was paused by the user.")
+        self.isPaused = not self.isPaused
 
     def stop_scraping(self):
-        pass
+        self.startButton.setProperty("enabled", "true")
+        self.stopButton.setProperty("enabled", "false")
+        self.pauseButton.setProperty("enabled", "false")
+        self.pauseButton.setText("⏸️ Pause Scraping")
+        self.log("[INFO] Scrapping has been stopped by the user.")
 
     def update_force_warning(self, checked):
-        pass
+        self.scrap_warning_message.setProperty("visible", checked)
 
     
 

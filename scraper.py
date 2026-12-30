@@ -34,7 +34,7 @@ class Scraper():
         self.descriptionTag = data["descriptionTag"]
         self.descriptionClass = data["descriptionClass"]
         self.dbPath = data["dbPath"]
-        self.excelPath = data["excelPath"]
+        self.csvPath = data["csvPath"]
         self.forceScraping = data["forceScraping"]
 
         if self.forceScraping:
@@ -239,8 +239,8 @@ class Scraper():
                 return True
                 
         # ───── 3. CSV + scraping ─────
-        if self.excelPath:
-            with open(self.excelPath, mode='a', newline='', encoding='utf-8') as file:
+        if self.csvPath:
+            with open(self.csvPath, mode='a', newline='', encoding='utf-8') as file:
                 writer = csv.writer(file, delimiter=';')
 
                 if file.tell() == 0:
