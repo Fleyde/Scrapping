@@ -195,6 +195,8 @@ The command can also explicitly target an output directory:
 python setup.py build_exe --build-exe build/Scraping
 ```
 
+The build places `scraping_app.ui` next to the executable; keep it there when distributing the app.
+
 The `setup.py` script reads the name, version, and description from `config.py`.
 
 ## Project Structure

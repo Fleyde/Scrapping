@@ -1,4 +1,5 @@
-import os
+import sys
+from pathlib import Path
 
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -25,10 +26,12 @@ class App(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        ui_path = os.path.join(
-            os.path.dirname(__file__),
-            "scraping_app.ui"
+        app_dir = (
+            Path(sys.executable).resolve().parent
+            if getattr(sys, "frozen", False)
+            else Path(__file__).resolve().parent
         )
+        ui_path = app_dir / "scraping_app.ui"
 
         self.scrapper = None
         self.isPaused = False
@@ -38,11 +41,19 @@ class App(QMainWindow):
         self.data = {}
 
         loader = QUiLoader()
-        ui_file = QFile(ui_path)
+        ui_file = QFile(str(ui_path))
 
-        ui_file.open(QIODevice.OpenModeFlag.ReadOnly)
-        self.ui = loader.load(ui_file)
-        ui_file.close()
+        if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
+            raise FileNotFoundError(
+                f"Unable to open UI file '{ui_path}': {ui_file.errorString()}"
+            )
+        try:
+            self.ui = loader.load(ui_file)
+        finally:
+            ui_file.close()
+
+        if self.ui is None:
+            raise RuntimeError(f"Failed to load UI file: {ui_path}")
 
         self.setCentralWidget(self.ui)
 

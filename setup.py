@@ -4,13 +4,14 @@ import sys, shutil
 from config import *
 
 
+project_root = Path(__file__).resolve().parent
 playwright_browser_path = str(Path.home() / "AppData" / "Local" / "ms-playwright")
 
 build_exe_options = {
     "packages": ["playwright", "asyncio", "tkinter", "playwright._impl"], 
     "include_files": [
-        ("assets", "assets"),
-        ("scraping_app.ui", "scraping_app.ui"),
+        (str(project_root / "assets"), "assets"),
+        (str(project_root / "scraping_app.ui"), "scraping_app.ui"),
         (playwright_browser_path, "ms-playwright")  
     ],
     "excludes": ["tkinter"] 
