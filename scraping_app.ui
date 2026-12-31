@@ -384,11 +384,29 @@
              <layout class="QHBoxLayout" name="progressLayout">
               <item>
                <widget class="QProgressBar" name="progressBar">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>24</height>
+                 </size>
+                </property>
                 <property name="minimum">
                  <number>0</number>
                 </property>
                 <property name="value">
                  <number>0</number>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QProgressBar {
+    border: 1px solid #b8c2cc;
+    border-radius: 6px;
+    background-color: #edf1f5;
+    text-align: center;
+}
+QProgressBar::chunk {
+    background-color: #3b82f6;
+    border-radius: 5px;
+}</string>
                 </property>
                </widget>
               </item>
