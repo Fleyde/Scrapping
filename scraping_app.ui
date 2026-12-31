@@ -455,6 +455,37 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <tabstops>
+  <tabstop>mainAddressEdit</tabstop>
+  <tabstop>mainAddressInfoButton</tabstop>
+  <tabstop>productsKeyEdit</tabstop>
+  <tabstop>productsKeyInfoButton</tabstop>
+  <tabstop>nameTagEdit</tabstop>
+  <tabstop>nameTagInfoButton</tabstop>
+  <tabstop>nameClassEdit</tabstop>
+  <tabstop>nameClassInfoButton</tabstop>
+  <tabstop>priceTagEdit</tabstop>
+  <tabstop>priceTagInfoButton</tabstop>
+  <tabstop>priceClassEdit</tabstop>
+  <tabstop>priceClassInfoButton</tabstop>
+  <tabstop>descriptionTagEdit</tabstop>
+  <tabstop>descriptionTagInfoButton</tabstop>
+  <tabstop>descriptionClassEdit</tabstop>
+  <tabstop>descriptionClassInfoButton</tabstop>
+  <tabstop>dbPathEdit</tabstop>
+  <tabstop>dbBrowseButton</tabstop>
+  <tabstop>dbCreateButton</tabstop>
+  <tabstop>dbClearButton</tabstop>
+  <tabstop>csvPathEdit</tabstop>
+  <tabstop>csvBrowseButton</tabstop>
+  <tabstop>csvCreateButton</tabstop>
+  <tabstop>csvClearButton</tabstop>
+  <tabstop>forceScrapingCheckBox</tabstop>
+  <tabstop>startButton</tabstop>
+  <tabstop>pauseButton</tabstop>
+  <tabstop>stopButton</tabstop>
+  <tabstop>logTextEdit</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
