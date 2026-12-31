@@ -4,9 +4,7 @@
 #
 ############################################################################
 
-import time
 from bs4 import BeautifulSoup
-import requests
 from datetime import date
 import csv
 import re
@@ -14,6 +12,7 @@ from urllib.parse import urljoin
 import sqlite3
 import threading
 from playwright.sync_api import sync_playwright, BrowserContext
+from PySide6.QtCore import QObject, Signal, Slot
 
 
 class Scraper():
@@ -34,7 +33,7 @@ class Scraper():
         self.descriptionTag = data["descriptionTag"]
         self.descriptionClass = data["descriptionClass"]
         self.dbPath = data["dbPath"]
-        self.excelPath = data["excelPath"]
+        self.csvPath = data["csvPath"]
         self.forceScraping = data["forceScraping"]
 
         if self.forceScraping:
@@ -143,10 +142,6 @@ class Scraper():
         count = 0
         error_links = []
 
-        p = sync_playwright().start()
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context()
-
         # ───── 1. Setup database ─────
         if self.dbPath:
             self.conn = sqlite3.connect(self.dbPath)
@@ -169,9 +164,9 @@ class Scraper():
 
             self.log(f"\n[INFO] Scraping URL: {link}")
 
-
+            page = None
             try:
-                page = context.new_page()
+                page = self.context.new_page()
                 page.route("**/*", lambda route, request: route.abort()
                             if request.resource_type in ["image", "stylesheet", "font"]
                             else route.continue_())
@@ -180,6 +175,7 @@ class Scraper():
                     page.set_extra_http_headers(self.headers)
                 
                 response = page.goto(link, wait_until="domcontentloaded", timeout=15000)
+
                 if not response or response.status != 200:
                     self.log(f"[ERROR] Unable to get content (status {response.status})")
                     error_links.append(link)
@@ -231,16 +227,18 @@ class Scraper():
                     )
                     self.conn.commit()
 
-                page.close()
                 return True
 
             except Exception as e:
                 self.log(f"\n[ERROR] The given URL isn't valid : {link} \n{e}")
                 return True
+            finally:
+                if page:
+                    page.close()
                 
         # ───── 3. CSV + scraping ─────
-        if self.excelPath:
-            with open(self.excelPath, mode='a', newline='', encoding='utf-8') as file:
+        if self.csvPath:
+            with open(self.csvPath, mode='a', newline='', encoding='utf-8') as file:
                 writer = csv.writer(file, delimiter=';')
 
                 if file.tell() == 0:
@@ -252,7 +250,9 @@ class Scraper():
                         break
                     count += 1
                     self.update_progress(count, total)
-                    time.sleep(delay)
+                    if stop_event.wait(delay):
+                        self.log("\n[INFO] Scraping has been cancelled by the user.")
+                        break
 
         else:
             for link in hrefs:
@@ -261,16 +261,93 @@ class Scraper():
                     break
                 count += 1
                 self.update_progress(count, total)
-                time.sleep(delay)
+                if stop_event.wait(delay):
+                    self.log("\n[INFO] Scraping has been cancelled by the user.")
+                    break
 
         # ───── 4. Cleanup ─────
         if self.dbPath:
             self.conn.close()
 
         # ───── 5. Summary ─────
-        self.log("\n\n[INFO] Task completed successfully.")
+        if stop_event.is_set():
+            self.log("\n\n[INFO] Task cancelled.")
+        else:
+            self.log("\n\n[INFO] Task completed successfully.")
         self.log(f"[INFO]   → {len(error_links)} errors encountered out of {count} processed URLs.")
         for link in error_links:
             self.log(f"          → {link}")
-        self.log("[INFO] Data has been automatically saved to the specified files.")
+        self.log("\n[INFO] Data has been automatically saved to the specified files.")
 
+
+
+
+
+class ScrapingWorker(QObject):
+
+    log_signal = Signal(str)
+    finished = Signal()
+    error = Signal()
+
+
+    def __init__(self, data, stopEvent, pauseEvent):
+        super().__init__()
+
+        self.data = data
+        self.stopEvent = stopEvent
+        self.pauseEvent = pauseEvent
+
+        self.scraper = None
+
+
+    @Slot()
+    def run(self):
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                context = browser.new_context()
+
+                try:
+                    self.scraper = Scraper(
+                        data=self.data,
+                        context=context,
+                        log=self.log_signal.emit
+                    )
+
+                    hrefs = self.scraper.get_all_product_links()
+
+                    if self.stopEvent.is_set():
+                        self.log_signal.emit("[INFO] Scraping has been cancelled by the user.")
+                        return
+
+                    if hrefs == []:
+                        self.log_signal.emit("[ERROR] Unable to find product URLs on this site. If this error persists, the website may not be compatible with this script.")
+                        self.error.emit()
+                        return
+
+                    self.scraper.process_product_links(
+                        hrefs,
+                        self.stopEvent,
+                        self.pauseEvent
+                    )
+                finally:
+                    context.close()
+                    browser.close()
+
+        except Exception as e:
+            self.log_signal.emit(f"[ERROR] An erroc occured when running the scraping protocol: {e}")
+            self.error.emit()
+
+        finally:
+            self.finished.emit()
+
+
+    def stop_scraping_thread(self):
+        self.stopEvent.set()
+        self.pauseEvent.set()
+
+    def pause_scraping_thread(self):
+        self.pauseEvent.clear()
+
+    def resume_scraping_thread(self):
+        self.pauseEvent.set()
