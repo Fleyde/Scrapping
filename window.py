@@ -12,12 +12,12 @@ from PySide6.QtWidgets import (
     QFileDialog
     )
 
-from PySide6.QtCore import QFile, QIODevice
+from PySide6.QtCore import QFile, QIODevice, QThread
 from PySide6.QtUiTools import QUiLoader
-from scraper import Scraper
+from scraper import ScrapingWorker
 import requests
-from playwright.sync_api import sync_playwright
 from config import *
+import threading
 
 
 class App(QMainWindow):
@@ -32,6 +32,10 @@ class App(QMainWindow):
 
         self.scrapper = None
         self.isPaused = False
+        self.worker = None
+        self.stop_event = threading.Event()
+        self.pause_event = threading.Event()
+        self.data = {}
 
         loader = QUiLoader()
         ui_file = QFile(ui_path)
@@ -48,10 +52,6 @@ class App(QMainWindow):
 
         self.log("[INFO] Welcome to EasySrape, a scraping application designed for shopping websites.")
         self.log("[INFO] You can find the source code at the following URL : https://api.github.com/repos/Fleyde/Scrapping/")
-
-        self.p = sync_playwright().start()
-        self.browser = self.p.chromium.launch(headless=True)
-        self.context = self.browser.new_context()
 
         self.check_latest_version()
 
@@ -134,11 +134,48 @@ class App(QMainWindow):
         )
 
 
+    def start_scraping_thread(self):
+        self.stop_event.clear()
+        self.pause_event.set()
+        self.isPaused = False
+        self.pauseButton.setText("⏸️ Pause Scraping")
+
+        self.thread = QThread(self)
+
+        self.worker = ScrapingWorker(
+            data = self.data,
+            stopEvent=self.stop_event,
+            pauseEvent=self.pause_event
+        )
+
+        self.worker.moveToThread(self.thread)
+
+        self.thread.started.connect(self.worker.run)
+
+        self.worker.log_signal.connect(self.log)
+        self.worker.error.connect(self.reset_buttons_state)
+
+        self.worker.finished.connect(self.thread.quit)
+        self.worker.finished.connect(self.reset_buttons_state)
+        self.worker.finished.connect(self.worker.deleteLater)
+
+        self.thread.finished.connect(self.thread.deleteLater)
+
+        self.thread.start()
+
+
     def log(self, message):
             self.logTextEdit.appendPlainText(str(message))
 
             scrollbar = self.logTextEdit.verticalScrollBar()
             scrollbar.setValue(scrollbar.maximum())
+
+    def reset_buttons_state(self):
+        self.startButton.setEnabled(True)
+        self.stopButton.setEnabled(False)
+        self.pauseButton.setEnabled(False)
+        self.isPaused = False
+        self.pauseButton.setText("⏸️ Pause Scraping")
 
     def check_latest_version(self):
             self.log("[INFO] Checking for updates ...")
@@ -159,11 +196,11 @@ class App(QMainWindow):
 
 
     def on_submit(self):
-        self.startButton.setProperty("enabled", "false")
-        self.stopButton.setProperty("enabled", "true")
-        self.pauseButton.setProperty("enabled", "true")
+        self.startButton.setEnabled(False)
+        self.stopButton.setEnabled(True)
+        self.pauseButton.setEnabled(True)
 
-        data = {
+        self.data = {
             "mainAddress": self.mainAddressEdit.text(),
             "productsKey": self.productsKeyEdit.text(),
             "nameTag": self.nameTagEdit.text(),
@@ -178,7 +215,7 @@ class App(QMainWindow):
         }
 
         self.log("\n[INFO] Scraping will start with the following configuration :")
-        for key, value in data.items():
+        for key, value in self.data.items():
             if key == "forceScraping":
                 if value:
                     self.log(f"  → {key}: {value}")
@@ -193,26 +230,13 @@ class App(QMainWindow):
             else:
                 self.log(f"\n[ERROR] Missing field. You forgot to specify '{key}'. Please check the configuration.")
                 # messagebox.showwarning("Field required", "Please enter all required information before starting the program.")
-                self.startButton.setProperty("enabled", "true")
-                self.stopButton.setProperty("enabled", "false")
-                self.pauseButton.setProperty("enabled", "false")
+                self.reset_buttons_state()
                 return
 
-        self.scraper = Scraper(data=data, context=self.context, log=self.log)
 
-        hrefs = self.scraper.get_all_product_links()
+        self.log("\n[INFO] Starting scraping ...")
 
-        if hrefs == []:
-            self.log("[ERROR] Unable to find product URLs on this site. If this error persists, the website may not be compatible with this script.")
-            self.startButton.setProperty("enabled", "true")
-            self.stopButton.setProperty("enabled", "false")
-            self.pauseButton.setProperty("enabled", "false")
-            return
-
-        # Handle Progress Bar
-
-        self.log("[INFO] Starting scraping ...")
-        self.scraper.start_scraping_thread(hrefs)
+        self.start_scraping_thread()
 
 
     def browse_db(self):
@@ -272,21 +296,28 @@ class App(QMainWindow):
     def pause_scraping(self):
         if (self.isPaused):
             self.pauseButton.setText("⏸️ Pause Scraping")
-            self.scraper.resume_scraping_thread()
             self.log("[INFO] Scraping was resumed by the user.")
+            if self.worker:
+                self.worker.resume_scraping_thread()
         else:
             self.pauseButton.setText("⏸️ Resume Scraping")
-            self.scraper.resume_scraping_thread()
-            self.log("[INFO] Scraping was paused by the user.")
+            self.log("\n[INFO] Scraping was paused by the user.\n")
+            if self.worker:
+                self.worker.pause_scraping_thread()
+
         self.isPaused = not self.isPaused
 
     def stop_scraping(self):
-        self.startButton.setProperty("enabled", "true")
-        self.stopButton.setProperty("enabled", "false")
-        self.pauseButton.setProperty("enabled", "false")
+        self.stopButton.setEnabled(False)
+        self.pauseButton.setEnabled(False)
         self.pauseButton.setText("⏸️ Pause Scraping")
+        self.isPaused = False
         self.log("[INFO] Scrapping has been stopped by the user.")
-        self.scraper.stop_scraping_thread()
+
+        if self.worker:
+            self.worker.stop_scraping_thread()
+        else:
+            self.reset_buttons_state()
 
     def update_force_warning(self, checked):
         self.scrap_warning_message.setProperty("visible", checked)
