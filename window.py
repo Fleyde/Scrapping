@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QCheckBox,
     QProgressBar,
+    QWidget,
     QFileDialog
     )
 
@@ -117,6 +118,7 @@ class App(QMainWindow):
         # --- Progression ---
         self.progressBar = self.ui.findChild(QProgressBar, "progressBar")
         self.progressLabel = self.ui.findChild(QLabel, "progressLabel")
+        self.progressContainer = self.ui.findChild(QWidget, "progressContainer")
 
         # --- Logs ---
         self.logTextEdit = self.ui.findChild(QPlainTextEdit, "logTextEdit")
@@ -163,6 +165,9 @@ class App(QMainWindow):
         self.pause_event.set()
         self.isPaused = False
         self.pauseButton.setText("⏸️ Pause Scraping")
+        self.progressBar.setValue(0)
+        self.progressLabel.setText("0 / 0 products processed")
+        self.progressContainer.setVisible(False)
 
         self.thread = QThread(self)
 
@@ -177,6 +182,7 @@ class App(QMainWindow):
         self.thread.started.connect(self.worker.run)
 
         self.worker.log_signal.connect(self.log)
+        self.worker.progress_signal.connect(self.update_progress)
         self.worker.error.connect(self.reset_buttons_state)
 
         self.worker.finished.connect(self.thread.quit)
@@ -200,6 +206,14 @@ class App(QMainWindow):
         self.pauseButton.setEnabled(False)
         self.isPaused = False
         self.pauseButton.setText("⏸️ Pause Scraping")
+
+    def update_progress(self, current, total):
+        self.progressBar.setRange(0, total)
+        self.progressBar.setValue(current)
+        self.progressLabel.setText(
+            f"{current} / {total} products processed"
+        )
+        self.progressContainer.setVisible(True)
 
     def check_latest_version(self):
             self.log("[INFO] Checking for updates ...")
