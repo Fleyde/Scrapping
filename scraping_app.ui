@@ -3,45 +3,226 @@
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
   <property name="geometry">
-   <rect><x>0</x><y>0</y><width>1280</width><height>720</height></rect>
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>720</height>
+   </rect>
   </property>
-  <property name="windowTitle"><string>Scraping</string></property>
+  <property name="windowTitle">
+   <string>Scraping</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
-    <property name="leftMargin"><number>10</number></property>
-    <property name="topMargin"><number>10</number></property>
-    <property name="rightMargin"><number>10</number></property>
-    <property name="bottomMargin"><number>10</number></property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
     <item>
      <layout class="QHBoxLayout" name="topLayout">
       <item>
        <widget class="QGroupBox" name="htmlConfigGroup">
-        <property name="title"><string>📄 HTML Configuration</string></property>
+        <property name="title">
+         <string>📄 HTML Configuration</string>
+        </property>
         <layout class="QGridLayout" name="htmlConfigLayout">
-         <item row="0" column="0"><widget class="QLabel" name="mainAddressLabel"><property name="text"><string>Main page URL:</string></property></widget></item>
-         <item row="0" column="1"><widget class="QLineEdit" name="mainAddressEdit"><property name="placeholderText"><string>https://example.com</string></property></widget></item>
-         <item row="0" column="2"><widget class="QPushButton" name="mainAddressInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="1" column="0"><widget class="QLabel" name="productsKeyLabel"><property name="text"><string>CSS class for product blocks:</string></property></widget></item>
-         <item row="1" column="1"><widget class="QLineEdit" name="productsKeyEdit"/></item>
-         <item row="1" column="2"><widget class="QPushButton" name="productsKeyInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="2" column="0"><widget class="QLabel" name="nameTagLabel"><property name="text"><string>HTML tag for product name:</string></property></widget></item>
-         <item row="2" column="1"><widget class="QLineEdit" name="nameTagEdit"/></item>
-         <item row="2" column="2"><widget class="QPushButton" name="nameTagInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="3" column="0"><widget class="QLabel" name="nameClassLabel"><property name="text"><string>CSS class for product name:</string></property></widget></item>
-         <item row="3" column="1"><widget class="QLineEdit" name="nameClassEdit"/></item>
-         <item row="3" column="2"><widget class="QPushButton" name="nameClassInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="4" column="0"><widget class="QLabel" name="priceTagLabel"><property name="text"><string>HTML tag for product price:</string></property></widget></item>
-         <item row="4" column="1"><widget class="QLineEdit" name="priceTagEdit"/></item>
-         <item row="4" column="2"><widget class="QPushButton" name="priceTagInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="5" column="0"><widget class="QLabel" name="priceClassLabel"><property name="text"><string>CSS class for product price:</string></property></widget></item>
-         <item row="5" column="1"><widget class="QLineEdit" name="priceClassEdit"/></item>
-         <item row="5" column="2"><widget class="QPushButton" name="priceClassInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="6" column="0"><widget class="QLabel" name="descriptionTagLabel"><property name="text"><string>HTML tag for product description:</string></property></widget></item>
-         <item row="6" column="1"><widget class="QLineEdit" name="descriptionTagEdit"/></item>
-         <item row="6" column="2"><widget class="QPushButton" name="descriptionTagInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-         <item row="7" column="0"><widget class="QLabel" name="descriptionClassLabel"><property name="text"><string>CSS class for product description:</string></property></widget></item>
-         <item row="7" column="1"><widget class="QLineEdit" name="descriptionClassEdit"/></item>
-         <item row="7" column="2"><widget class="QPushButton" name="descriptionClassInfoButton"><property name="text"><string>ℹ</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="nameTagLabel">
+           <property name="text">
+            <string>HTML tag for product name:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QLabel" name="descriptionTagLabel">
+           <property name="text">
+            <string>HTML tag for product description:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QLineEdit" name="descriptionTagEdit"/>
+         </item>
+         <item row="6" column="2">
+          <widget class="QPushButton" name="descriptionTagInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="QLineEdit" name="descriptionClassEdit"/>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="priceClassLabel">
+           <property name="text">
+            <string>CSS class for product price:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QPushButton" name="nameClassInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="productsKeyLabel">
+           <property name="text">
+            <string>CSS class for product blocks:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QLineEdit" name="priceClassEdit"/>
+         </item>
+         <item row="2" column="2">
+          <widget class="QPushButton" name="nameTagInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="nameTagEdit"/>
+         </item>
+         <item row="5" column="2">
+          <widget class="QPushButton" name="priceClassInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QPushButton" name="mainAddressInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="productsKeyEdit"/>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLineEdit" name="mainAddressEdit">
+           <property name="placeholderText">
+            <string>https://example.com</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="priceTagLabel">
+           <property name="text">
+            <string>HTML tag for product price:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="nameClassLabel">
+           <property name="text">
+            <string>CSS class for product name:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QLineEdit" name="priceTagEdit"/>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLineEdit" name="nameClassEdit"/>
+         </item>
+         <item row="4" column="2">
+          <widget class="QPushButton" name="priceTagInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="0">
+          <widget class="QLabel" name="descriptionClassLabel">
+           <property name="text">
+            <string>CSS class for product description:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QPushButton" name="productsKeyInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QLabel" name="mainAddressLabel">
+           <property name="text">
+            <string>Main page URL:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="2">
+          <widget class="QPushButton" name="descriptionClassInfoButton">
+           <property name="maximumSize">
+            <size>
+             <width>32</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>ℹ</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </widget>
       </item>
@@ -49,70 +230,286 @@
        <layout class="QVBoxLayout" name="rightColumnLayout">
         <item>
          <widget class="QGroupBox" name="filesConfigGroup">
-          <property name="title"><string>📂 Files Configuration</string></property>
+          <property name="title">
+           <string>📂 Files Configuration</string>
+          </property>
           <layout class="QGridLayout" name="filesConfigLayout">
-           <item row="0" column="0"><widget class="QLabel" name="dbPathLabel"><property name="text"><string>Database file (.db):</string></property></widget></item>
-           <item row="0" column="1"><widget class="QLineEdit" name="dbPathEdit"><property name="readOnly"><bool>true</bool></property></widget></item>
-           <item row="0" column="2"><widget class="QPushButton" name="dbBrowseButton"><property name="text"><string>📂 Browse</string></property></widget></item>
-           <item row="0" column="3"><widget class="QPushButton" name="dbCreateButton"><property name="text"><string>➕ Create</string></property></widget></item>
-           <item row="0" column="4"><widget class="QPushButton" name="dbClearButton"><property name="text"><string>✖</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
-           <item row="1" column="0"><widget class="QLabel" name="csvPathLabel"><property name="text"><string>CSV data file (.csv):</string></property></widget></item>
-           <item row="1" column="1"><widget class="QLineEdit" name="csvPathEdit"><property name="readOnly"><bool>true</bool></property></widget></item>
-           <item row="1" column="2"><widget class="QPushButton" name="csvBrowseButton"><property name="text"><string>📂 Browse</string></property></widget></item>
-           <item row="1" column="3"><widget class="QPushButton" name="csvCreateButton"><property name="text"><string>➕ Create</string></property></widget></item>
-           <item row="1" column="4"><widget class="QPushButton" name="csvClearButton"><property name="text"><string>✖</string></property><property name="maximumSize"><size><width>32</width><height>16777215</height></size></property></widget></item>
+           <item row="0" column="0">
+            <widget class="QLabel" name="dbPathLabel">
+             <property name="text">
+              <string>Database file (.db):</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="dbPathEdit">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QPushButton" name="dbBrowseButton">
+             <property name="text">
+              <string>📂 Browse</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QPushButton" name="dbCreateButton">
+             <property name="text">
+              <string>➕ Create</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QPushButton" name="dbClearButton">
+             <property name="maximumSize">
+              <size>
+               <width>32</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>✖</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="csvPathLabel">
+             <property name="text">
+              <string>CSV data file (.csv):</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="csvPathEdit">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QPushButton" name="csvBrowseButton">
+             <property name="text">
+              <string>📂 Browse</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QPushButton" name="csvCreateButton">
+             <property name="text">
+              <string>➕ Create</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="4">
+            <widget class="QPushButton" name="csvClearButton">
+             <property name="maximumSize">
+              <size>
+               <width>32</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>✖</string>
+             </property>
+            </widget>
+           </item>
           </layout>
          </widget>
         </item>
         <item>
          <widget class="QGroupBox" name="launchConfigGroup">
-          <property name="title"><string>🚀 Starting Configuration</string></property>
+          <property name="title">
+           <string>🚀 Starting Configuration</string>
+          </property>
           <layout class="QVBoxLayout" name="launchConfigLayout">
            <item>
             <layout class="QHBoxLayout" name="launchButtonsLayout">
-             <item><widget class="QCheckBox" name="forceScrapingCheckBox"><property name="text"><string>Force scraping</string></property></widget></item>
-             <item><widget class="QPushButton" name="startButton"><property name="text"><string>✅ Start Scraping</string></property></widget></item>
-             <item><widget class="QPushButton" name="pauseButton"><property name="enabled"><bool>false</bool></property><property name="text"><string>⏸️ Pause Scraping</string></property></widget></item>
-             <item><widget class="QPushButton" name="stopButton"><property name="enabled"><bool>false</bool></property><property name="text"><string>❌ Stop Scraping</string></property></widget></item>
+             <item>
+              <widget class="QCheckBox" name="forceScrapingCheckBox">
+               <property name="text">
+                <string>Force scraping</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="startButton">
+               <property name="text">
+                <string>✅ Start Scraping</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pauseButton">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="text">
+                <string>⏸️ Pause Scraping</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="stopButton">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="text">
+                <string>❌ Stop Scraping</string>
+               </property>
+              </widget>
+             </item>
             </layout>
            </item>
            <item>
             <widget class="QLabel" name="forceWarningLabel">
-             <property name="text"><string>Warning: you are currently using the 'force' option.</string></property>
-             <property name="styleSheet"><string notr="true">color: orange; font-size: 8pt;</string></property>
-             <property name="visible"><bool>false</bool></property>
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: orange; font-size: 8pt;</string>
+             </property>
+             <property name="text">
+              <string>Warning: you are currently using the 'force' option.</string>
+             </property>
             </widget>
            </item>
            <item>
             <widget class="QWidget" name="progressContainer" native="true">
-             <property name="visible"><bool>false</bool></property>
+             <property name="visible">
+              <bool>false</bool>
+             </property>
              <layout class="QHBoxLayout" name="progressLayout">
-              <item><widget class="QProgressBar" name="progressBar"><property name="minimum"><number>0</number></property><property name="value"><number>0</number></property><property name="minimumWidth"><number>400</number></property></widget></item>
-              <item><widget class="QLabel" name="progressLabel"><property name="text"><string>0 / 0 products processed</string></property></widget></item>
+              <item>
+               <widget class="QProgressBar" name="progressBar">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>12</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>16777215</width>
+                  <height>18</height>
+                 </size>
+                </property>
+                <property name="minimum">
+                 <number>0</number>
+                </property>
+                <property name="value">
+                 <number>0</number>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QProgressBar {
+    border: 1px solid #b8c2cc;
+    border-radius: 6px;
+    background-color: #edf1f5;
+    text-align: center;
+}
+QProgressBar::chunk {
+    background-color: #3b82f6;
+    border-radius: 5px;
+}</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="progressLabel">
+                <property name="text">
+                 <string>0 / 0 products processed</string>
+                </property>
+               </widget>
+              </item>
              </layout>
             </widget>
            </item>
           </layout>
          </widget>
         </item>
-        <item><spacer name="rightColumnSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+        <item>
+         <spacer name="rightColumnSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
        </layout>
       </item>
      </layout>
     </item>
     <item>
      <widget class="QGroupBox" name="logsGroup">
-      <property name="title"><string>📄 Logs</string></property>
+      <property name="title">
+       <string>📄 Logs</string>
+      </property>
       <layout class="QVBoxLayout" name="logsLayout">
-       <item><widget class="QPlainTextEdit" name="logTextEdit"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Application logs...</string></property></widget></item>
+       <item>
+        <widget class="QPlainTextEdit" name="logTextEdit">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>Application logs...</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </widget>
     </item>
    </layout>
   </widget>
-  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>33</height>
+    </rect>
+   </property>
+  </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <tabstops>
+  <tabstop>mainAddressEdit</tabstop>
+  <tabstop>mainAddressInfoButton</tabstop>
+  <tabstop>productsKeyEdit</tabstop>
+  <tabstop>productsKeyInfoButton</tabstop>
+  <tabstop>nameTagEdit</tabstop>
+  <tabstop>nameTagInfoButton</tabstop>
+  <tabstop>nameClassEdit</tabstop>
+  <tabstop>nameClassInfoButton</tabstop>
+  <tabstop>priceTagEdit</tabstop>
+  <tabstop>priceTagInfoButton</tabstop>
+  <tabstop>priceClassEdit</tabstop>
+  <tabstop>priceClassInfoButton</tabstop>
+  <tabstop>descriptionTagEdit</tabstop>
+  <tabstop>descriptionTagInfoButton</tabstop>
+  <tabstop>descriptionClassEdit</tabstop>
+  <tabstop>descriptionClassInfoButton</tabstop>
+  <tabstop>dbPathEdit</tabstop>
+  <tabstop>dbBrowseButton</tabstop>
+  <tabstop>dbCreateButton</tabstop>
+  <tabstop>dbClearButton</tabstop>
+  <tabstop>csvPathEdit</tabstop>
+  <tabstop>csvBrowseButton</tabstop>
+  <tabstop>csvCreateButton</tabstop>
+  <tabstop>csvClearButton</tabstop>
+  <tabstop>forceScrapingCheckBox</tabstop>
+  <tabstop>startButton</tabstop>
+  <tabstop>pauseButton</tabstop>
+  <tabstop>stopButton</tabstop>
+  <tabstop>logTextEdit</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

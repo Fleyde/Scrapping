@@ -287,6 +287,7 @@ class Scraper():
 class ScrapingWorker(QObject):
 
     log_signal = Signal(str)
+    progress_signal = Signal(int, int)
     finished = Signal()
     error = Signal()
 
@@ -312,7 +313,8 @@ class ScrapingWorker(QObject):
                     self.scraper = Scraper(
                         data=self.data,
                         context=context,
-                        log=self.log_signal.emit
+                        log=self.log_signal.emit,
+                        progress_callback=self.progress_signal.emit,
                     )
 
                     hrefs = self.scraper.get_all_product_links()
@@ -326,6 +328,7 @@ class ScrapingWorker(QObject):
                         self.error.emit()
                         return
 
+                    self.progress_signal.emit(0, len(hrefs))
                     self.scraper.process_product_links(
                         hrefs,
                         self.stopEvent,
