@@ -71,5 +71,12 @@ setup(
     description=APP_DESCRIPTION,
     options={"build_exe": build_exe_options},
     cmdclass={"build_exe": BuildExe},
-    executables=[Executable(APP_MAIN_FILE, base=base, icon=APP_ICON_PATH, target_name=APP_NAME)]
+    executables=[
+        Executable(
+            APP_MAIN_FILE,
+            base=base,
+            icon=str(project_root / APP_ICON_PATH),
+            target_name=APP_NAME,
+        )
+    ]
 )
