@@ -182,6 +182,15 @@ pyinstaller EasyScrape.spec
 
 ### With cx_Freeze
 
+Install the Playwright Chromium browser before building:
+
+```bash
+python -m playwright install chromium
+```
+
+The build uses the current platform's Playwright browser cache, or the directory
+specified by `PLAYWRIGHT_BROWSERS_PATH`, and bundles it as `ms-playwright`.
+
 Build the executable:
 
 ```bash
