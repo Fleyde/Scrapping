@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtWidgets import (
+    QApplication,
     QMainWindow,
     QPlainTextEdit,
     QLabel,
@@ -14,6 +15,7 @@ from PySide6.QtWidgets import (
     )
 
 from PySide6.QtCore import QFile, QIODevice, QThread
+from PySide6.QtGui import QIcon
 from PySide6.QtUiTools import QUiLoader
 from scraper import ScrapingWorker
 import requests
@@ -32,6 +34,15 @@ class App(QMainWindow):
             else Path(__file__).resolve().parent
         )
         ui_path = app_dir / "scraping_app.ui"
+        icon_path = app_dir / APP_ICON_PATH
+        icon = QIcon(str(icon_path))
+        if icon.isNull():
+            raise FileNotFoundError(f"Unable to load application icon: {icon_path}")
+
+        application = QApplication.instance()
+        if application is not None:
+            application.setWindowIcon(icon)
+        self.setWindowIcon(icon)
 
         self.scrapper = None
         self.isPaused = False
