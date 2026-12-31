@@ -66,7 +66,9 @@ class App(QMainWindow):
         if self.ui is None:
             raise RuntimeError(f"Failed to load UI file: {ui_path}")
 
+        self.resize(self.ui.size())
         self.setCentralWidget(self.ui)
+        
 
         # Configure QT elements
         self._configure_fields()
