@@ -148,6 +148,65 @@ class App(QMainWindow):
         self.dbClearButton.clicked.connect(self.clear_db)
         self.csvClearButton.clicked.connect(self.clear_csv)
 
+        field_help = [
+            (
+                "mainAddressInfoButton",
+                "Main page URL",
+                "Enter the full URL of the product listing or catalog page. "
+                "The page should contain links to the products you want to scrape.",
+            ),
+            (
+                "productsKeyInfoButton",
+                "Product link class",
+                "Enter the class name attached to each product link element "
+                "on the listing page. The element must have an href attribute. "
+                "Use the class name only, without a leading dot "
+                "(for example, product-link).",
+            ),
+            (
+                "nameTagInfoButton",
+                "Product name tag",
+                "Enter the HTML tag containing the product name on a product "
+                "page, such as h1. Do not include angle brackets.",
+            ),
+            (
+                "nameClassInfoButton",
+                "Product name class",
+                "Enter the class name on the element containing the product "
+                "name. Use the class name only, without a leading dot.",
+            ),
+            (
+                "priceTagInfoButton",
+                "Product price tag",
+                "Enter the HTML tag containing the product price on a product "
+                "page, such as span. Do not include angle brackets.",
+            ),
+            (
+                "priceClassInfoButton",
+                "Product price class",
+                "Enter the class name on the element containing the product "
+                "price. Use the class name only, without a leading dot.",
+            ),
+            (
+                "descriptionTagInfoButton",
+                "Product description tag",
+                "Enter the HTML tag containing the product description on a "
+                "product page, such as p or div. Do not include angle brackets.",
+            ),
+            (
+                "descriptionClassInfoButton",
+                "Product description class",
+                "Enter the class name on the element containing the product "
+                "description. Use the class name only, without a leading dot.",
+            ),
+        ]
+        for object_name, title, message in field_help:
+            button = self.ui.findChild(QPushButton, object_name)
+            button.clicked.connect(
+                lambda _checked=False, title=title, message=message:
+                    self._show_field_help(title, message)
+            )
+
         # --- Control buttons ---
         self.startButton.clicked.connect(self.on_submit)
         self.pauseButton.clicked.connect(self.pause_scraping)
@@ -158,6 +217,8 @@ class App(QMainWindow):
             self.update_force_warning
         )
 
+    def _show_field_help(self, title, message):
+        QMessageBox.information(self, title, message)
 
     def start_scraping_thread(self):
         self.stop_event.clear()

@@ -54,6 +54,9 @@
          </item>
          <item row="6" column="2">
           <widget class="QPushButton" name="descriptionTagInfoButton">
+           <property name="toolTip">
+            <string>Help for the product description tag</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -77,6 +80,9 @@
          </item>
          <item row="3" column="2">
           <widget class="QPushButton" name="nameClassInfoButton">
+           <property name="toolTip">
+            <string>Help for the product name class</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -100,6 +106,9 @@
          </item>
          <item row="2" column="2">
           <widget class="QPushButton" name="nameTagInfoButton">
+           <property name="toolTip">
+            <string>Help for the product name tag</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -116,6 +125,9 @@
          </item>
          <item row="5" column="2">
           <widget class="QPushButton" name="priceClassInfoButton">
+           <property name="toolTip">
+            <string>Help for the product price class</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -129,6 +141,9 @@
          </item>
          <item row="0" column="2">
           <widget class="QPushButton" name="mainAddressInfoButton">
+           <property name="toolTip">
+            <string>Help for the main page URL</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -172,6 +187,9 @@
          </item>
          <item row="4" column="2">
           <widget class="QPushButton" name="priceTagInfoButton">
+           <property name="toolTip">
+            <string>Help for the product price tag</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -192,6 +210,9 @@
          </item>
          <item row="1" column="2">
           <widget class="QPushButton" name="productsKeyInfoButton">
+           <property name="toolTip">
+            <string>Help for the product link class</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
@@ -212,6 +233,9 @@
          </item>
          <item row="7" column="2">
           <widget class="QPushButton" name="descriptionClassInfoButton">
+           <property name="toolTip">
+            <string>Help for the product description class</string>
+           </property>
            <property name="maximumSize">
             <size>
              <width>32</width>
