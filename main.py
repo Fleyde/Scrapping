@@ -29,6 +29,7 @@ if __name__ == "__main__":
 
     window = App()
     window.show()
+    window.check_latest_version()
 
     sys.exit(app.exec())
     

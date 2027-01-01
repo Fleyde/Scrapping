@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QProgressBar,
     QWidget,
+    QMessageBox,
     QFileDialog
     )
 
@@ -77,8 +78,6 @@ class App(QMainWindow):
 
         self.log("[INFO] Welcome to EasySrape, a scraping application designed for shopping websites.")
         self.log("[INFO] You can find the source code at the following URL : https://api.github.com/repos/Fleyde/Scrapping/")
-
-        self.check_latest_version()
 
         self.log("")
 
@@ -227,6 +226,11 @@ class App(QMainWindow):
                     new_version_message = f"A new version {latest_version} is availabe on GitHub : https://github.com/Fleyde/Scrapping/releases"
                     self.log("[INFO] " + new_version_message)
                     self.log(f"[INFO] You are currently using version {APP_VERSION}")
+                    QMessageBox.information(
+                        self,
+                        "Update available",
+                        new_version_message,
+                    )
                     return
                 self.log("[INFO] Your application is up to date.")
             except Exception as e:
