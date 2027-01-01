@@ -224,8 +224,9 @@ class App(QMainWindow):
                     return
                 latest_version = response.json()['tag_name'][1:]
                 if latest_version != APP_VERSION:
-                    new_version_message = "A new version is availabe on GitHub : https://github.com/Fleyde/Scrapping/releases"
+                    new_version_message = f"A new version {latest_version} is availabe on GitHub : https://github.com/Fleyde/Scrapping/releases"
                     self.log("[INFO] " + new_version_message)
+                    self.log(f"[INFO] You are currently using version {APP_VERSION}")
                     return
                 self.log("[INFO] Your application is up to date.")
             except Exception as e:
